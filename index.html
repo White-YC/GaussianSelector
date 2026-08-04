@@ -120,7 +120,7 @@
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
+        <div class="content">
           <p>
             Selecting a complete 3D object from a reconstructed scene with minimal user effort is essential for practical scene editing and embodied interaction.
             Existing 3DGS-based methods either retrain the Gaussian representation to embed per-object labels, or build dense multi-view SAM observations, both
@@ -176,7 +176,7 @@
 
     <div class="columns is-centered">
       <div class="column is-four-fifths">
-        <div class="content has-text-justified">
+        <div class="content">
           <p>
             <strong>Scene encoding, computed once.</strong> Raw spherical-harmonic coefficients are an unreliable appearance signature, since the same rendered
             look can be written many ways. We describe each primitive by its <em>Canonical Axis Color</em> instead, group Gaussians into <em>superpoints</em>,
@@ -265,14 +265,14 @@
 <section class="section hero is-small">
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Quantitative Results</h2>
-    <div class="fig">
+    <div class="fig fig--table">
       <img src="static/images/table_main.webp" alt="Quantitative comparison on the NVOS benchmark."/>
       <h2 class="subtitle has-text-centered">
       Quantitative comparison on the NVOS benchmark. The best results are highlighted in bold, and the second-best results are underlined.
       Runtime is reported in minutes.
     </h2>
 </div>
-    <div class="fig">
+    <div class="fig fig--table">
       <img src="static/images/table_runtime.webp" alt="Average runtime comparison on all NVOS object selection tasks."/>
       <h2 class="subtitle has-text-centered">
       Average runtime comparison on all NVOS object selection tasks (in seconds). Preparation denotes scene-level preprocessing or optimization;
@@ -287,7 +287,7 @@
 <section class="section hero is-light">
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">User Study</h2>
-    <div class="fig">
+    <div class="fig fig--table">
       <img src="static/images/table_user_study.webp" alt="User study results comparing GaussianSelector against GaussianCut and FlashSplat."/>
       <h2 class="subtitle has-text-centered">
         User study results (mean &plusmn; SD, best in bold). Across 12 participants on two object selection tasks, our scribble-based interaction gives the

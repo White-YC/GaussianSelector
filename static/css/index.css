@@ -93,6 +93,12 @@ body > section:first-of-type .container.is-max-desktop {
   line-height: 1.6;
   color: var(--ink-mid);
   margin-bottom: 0.35rem;
+  /* A flex row reads as a centred line on a wide screen. On a narrow one it
+     becomes a column, so a name never breaks mid-way across two lines. */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.35rem;
 }
 
 .publication-authors a { color: var(--ink) !important; }
@@ -150,10 +156,21 @@ body > section:first-of-type .container.is-max-desktop {
 
 /* --- Body copy ------------------------------------------------------------ */
 
+/* :not(.container) matters: the BibTeX panel carries both classes on one div,
+   and the measure cap below would otherwise shrink the whole panel. */
+.content:not(.container) {
+  max-width: 60ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .content {
   color: var(--ink-mid);
-  line-height: 1.6;
-  font-size: 0.975rem;
+  line-height: 1.55;
+  font-size: 1rem;
+  /* Justified text needs a wide measure to avoid rivers; at the ~40 characters
+     a phone allows it falls apart, so the copy is ranged left instead. */
+  text-align: left;
 }
 
 .content p:not(:last-child) { margin-bottom: 0.9rem; }
@@ -177,7 +194,7 @@ body > section:first-of-type .container.is-max-desktop {
 
 .fig .subtitle {
   margin: 1.1rem 0 0;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   line-height: 1.55;
   color: var(--ink-soft);
 }
@@ -257,14 +274,43 @@ body > section:first-of-type .container.is-max-desktop {
 /* --- Narrow screens ------------------------------------------------------- */
 
 @media screen and (max-width: 768px) {
+  /* Reclaim horizontal room: the old 20px + 20px of section and panel padding
+     ate 21% of a 375px screen, leaving roughly 35 characters per line. */
+  .section, .hero { padding-left: 0.75rem; padding-right: 0.75rem; }
+
   .hero .container.is-max-desktop,
   .section .container.is-max-desktop {
-    padding: 1.75rem 1.25rem;
+    padding: 1.6rem 1rem;
     border-radius: 20px;
   }
+
   .publication-title { font-size: 1.75rem !important; }
-  .publication-authors { font-size: 0.9rem !important; }
   .title.is-3, #BibTeX .title { font-size: 1.4rem !important; }
   .publication-logo { width: 42px; }
-  .fig .subtitle { font-size: 0.8rem; }
+  .fig .subtitle { font-size: 0.82rem; }
+
+  /* One author per line, ranged left, so no name is split across a break. */
+  .publication-authors {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    font-size: 0.95rem !important;
+    gap: 0.15rem 0;
+  }
+
+  .publication-authors .eql-cntrb { align-self: flex-start; }
+}
+
+/* --- Table crops ----------------------------------------------------------
+   A table crop is not a figure: rendered at the full column width its type
+   dwarfs the running text. These come from a 250pt paper column, so ~500px
+   sets the table type just above the 16px body -- large enough to read as a
+   distinct element, small enough not to shout. */
+
+.fig--table img {
+  max-width: 500px;
+}
+
+@media screen and (max-width: 768px) {
+  .fig--table img { max-width: 100%; }
 }
