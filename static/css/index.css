@@ -273,3 +273,14 @@ body > section:first-of-type .container.is-max-desktop {
   height: 100%;
   border: 0;
 }
+
+/* A display equation can be wider than the column on a narrow screen. Give it
+   its own horizontal scroll track so the page itself never scrolls sideways.
+   MathJax 3 has no automatic line breaking for display math, so scrolling is
+   the only way to keep a long equation both complete and legible. */
+.content mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
+}
