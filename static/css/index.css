@@ -237,3 +237,16 @@ body > section:first-of-type .container.is-max-desktop {
   .fig img { padding: 0.75rem; }
   .title.is-3 { font-size: 1.35rem !important; }
 }
+
+/* --- Wordmark ------------------------------------------------------------- */
+
+.publication-logo {
+  display: block;
+  width: 56px;
+  height: auto;
+  margin: 0 auto 1.5rem;
+}
+
+@media screen and (max-width: 768px) {
+  .publication-logo { width: 44px; margin-bottom: 1.1rem; }
+}
