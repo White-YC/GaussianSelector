@@ -170,7 +170,6 @@ body > section:first-of-type .container.is-max-desktop {
   height: auto;
   margin: 0 auto;
   background: #fff;
-  border: 1px solid var(--hairline);
   border-radius: var(--radius-sm);
 }
 
@@ -263,7 +262,6 @@ body > section:first-of-type .container.is-max-desktop {
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border: 1px solid var(--hairline);
   border-radius: var(--radius-sm);
   background: #000;
 }
