@@ -1,26 +1,35 @@
 /* ==========================================================================
-   GaussianSelector project page theme.
+   GaussianSelector project page.
 
-   Design language borrowed from the llab.org internal dashboard: a near-white
-   page, white panels held by hairline borders, one near-black accent, and a
-   neutral grotesque. Structure and class names still come from the Academic
-   Project Page Template, so this file only re-skins it.
+   Design system lifted from lllab.org: Manrope headings over Inter body,
+   large-radius panels distinguished by background tint rather than borders,
+   pill buttons, and a compact 1.5 body leading.
    ========================================================================== */
 
 :root {
-  --page-bg:     #fafafa;
-  --panel-bg:    #ffffff;
-  --hairline:    #e8e8ea;
-  --ink:         #16181d;
-  --ink-soft:    #5b6169;
-  --ink-faint:   #8b9099;
-  --accent:      #16181d;
-  --radius:      14px;
-  --radius-sm:   10px;
+  --page-bg:     #f8f9fa;
+  --panel-bg:    #fefefe;
+  --panel-tint:  #eef1f3;
+  --line:        #e5e7eb;
+  --ink:         #0a0a0a;
+  --ink-mid:     #4b5563;
+  --ink-soft:    #6b7280;
+  --ink-faint:   #9ca3af;
+  --accent:      #0a0a0a;
+
+  --font-heading: "Manrope", "Inter", system-ui, sans-serif;
+  --font-body:    "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:    "JetBrains Mono", "SF Mono", ui-monospace, monospace;
+
+  --radius-panel: 28px;
+  --radius-media: 18px;
+  --shadow-soft:  0 2px 10px rgba(0, 0, 0, .08);
 }
 
 body {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
   background: var(--page-bg);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
@@ -28,140 +37,133 @@ body {
 }
 
 /* --- Panels ---------------------------------------------------------------
-   Each section body becomes a card, which is what carries the dashboard look.
-   The tinted `is-light` band is neutralised, since separation now comes from
-   the panel edge rather than from a background fill.                        */
+   Separation comes from the fill, not from an outline. Alternate sections
+   pick up the tint so the page reads as a stack of cards.                   */
 
 .hero.is-light,
-.section.hero.is-light {
-  background: transparent;
-}
+.section.hero.is-light { background: transparent; }
 
 .hero .container.is-max-desktop,
 .section .container.is-max-desktop {
-  /* Bulma's .hero is a flex container and .container carries margin: 0 auto.
-     An auto cross-axis margin suppresses stretching, so a panel whose content
-     has no intrinsic width (the video, whose iframe is absolutely positioned)
-     collapses. Pin the width so every panel measures the same. */
+  /* Bulma's .hero is a flex container and .container carries margin: 0 auto,
+     which suppresses stretching; without this a panel whose content has no
+     intrinsic width (the video) collapses. */
   width: 100%;
   background: var(--panel-bg);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius);
-  padding: 3rem 3rem;
+  border-radius: var(--radius-panel);
+  padding: 2.75rem 3rem;
 }
 
-/* The title block reads as the page header, not as one panel among many. */
+.hero.is-light .container.is-max-desktop,
+.section.hero.is-light .container.is-max-desktop {
+  background: var(--panel-tint);
+}
+
+/* The title block is the page header, not one card among many. */
 body > section:first-of-type .container.is-max-desktop {
   background: transparent;
-  border: none;
   padding: 1rem 1.5rem 0;
 }
 
-.section, .hero {
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
-}
-
-.section {
-  padding-top: 1rem;
-  padding-bottom: 1rem;
-}
-
+.section, .hero { padding: 0.5rem 1.25rem; }
 .hero-body { padding: 1rem 0; }
 
 /* --- Title block ---------------------------------------------------------- */
 
+.publication-logo {
+  display: block;
+  width: 52px;
+  height: auto;
+  margin: 0 auto 1.25rem;
+}
+
 .publication-title {
-  font-family: "Inter", sans-serif !important;
+  font-family: var(--font-heading) !important;
   font-weight: 700 !important;
-  letter-spacing: -0.022em;
+  font-size: 2.75rem !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.02em;
   color: var(--ink) !important;
-  line-height: 1.15 !important;
+  margin-bottom: 1.5rem !important;
 }
 
 .publication-authors {
-  font-family: "Inter", sans-serif !important;
-  font-weight: 450;
-  color: var(--ink);
+  font-family: var(--font-body) !important;
+  font-size: 1rem !important;
+  line-height: 1.6;
+  color: var(--ink-mid);
+  margin-bottom: 0.35rem;
 }
 
 .publication-authors a { color: var(--ink) !important; }
 .publication-authors a:hover { text-decoration: underline; }
-
 .author-block { display: inline-block; }
 
 .eql-cntrb {
-  font-size: 0.82rem;
-  color: var(--ink-faint);
-}
-
-.publication-venue {
-  color: var(--ink-soft);
-  width: fit-content;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
   font-weight: 600;
-}
-
-.publication-awards {
-  color: #d93025;
-  width: fit-content;
-  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink-faint);
 }
 
 .dnerf { font-variant: small-caps; }
 
-/* --- Buttons: solid near-black pills, matching the dashboard's badges ------ */
+/* --- Buttons: full pills, matching the lab nav ---------------------------- */
 
 .button.is-dark {
   background: var(--accent);
   border-color: var(--accent);
-  font-weight: 550;
+  border-radius: 999px !important;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.9rem;
   letter-spacing: -0.005em;
-  transition: opacity 0.15s ease;
+  padding: 0.6rem 1.4rem;
+  height: auto;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
-.button.is-dark:hover { opacity: 0.85; }
+.button.is-dark:hover { opacity: 0.88; transform: translateY(-1px); }
 
-.link-block a { margin: 5px 4px; }
+.link-block a { margin: 5px 5px; }
 
 /* --- Section headings ----------------------------------------------------- */
 
 .title.is-3 {
-  font-family: "Inter", sans-serif !important;
-  font-weight: 650 !important;
-  font-size: 1.6rem !important;
-  letter-spacing: -0.018em;
+  font-family: var(--font-heading) !important;
+  font-weight: 600 !important;
+  font-size: 1.875rem !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.01em;
   color: var(--ink) !important;
-  margin-bottom: 2.25rem !important;
+  margin-bottom: 1.75rem !important;
 }
 
 .title.is-5 {
-  font-family: "Inter", sans-serif !important;
+  font-family: var(--font-heading) !important;
   font-weight: 600 !important;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.005em;
   color: var(--ink) !important;
 }
 
 /* --- Body copy ------------------------------------------------------------ */
 
 .content {
-  color: var(--ink-soft);
-  line-height: 1.75;
+  color: var(--ink-mid);
+  line-height: 1.6;
+  font-size: 0.975rem;
 }
 
+.content p:not(:last-child) { margin-bottom: 0.9rem; }
 .content strong { color: var(--ink); font-weight: 600; }
-
-/* Italics mark terminology, so they should read as the same voice as the text
-   around them -- inherit the colour rather than darkening it. */
 .content em,
 .subtitle em { color: inherit; font-style: italic; }
 
 /* --- Figures -------------------------------------------------------------- */
 
-.fig {
-  margin-top: 0;
-  margin-bottom: 2.5rem;
-}
-
+.fig { margin: 0 0 2rem; }
 .fig:last-child { margin-bottom: 0; }
 
 .fig img {
@@ -170,99 +172,26 @@ body > section:first-of-type .container.is-max-desktop {
   height: auto;
   margin: 0 auto;
   background: #fff;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-media);
 }
 
 .fig .subtitle {
-  margin-top: 1.5rem;
-  margin-bottom: 0;
-  font-size: 0.9rem;
-  line-height: 1.7;
+  margin: 1.1rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
   color: var(--ink-soft);
 }
 
-.teaser .hero-body { padding-top: 1rem; padding-bottom: 1rem; }
+.teaser .hero-body { padding: 0.5rem 0 1rem; }
 
-/* --- Equations ------------------------------------------------------------ */
-
-.content mjx-container[display="true"] {
-  margin: 1.75rem 0 !important;
-}
-
-/* --- BibTeX --------------------------------------------------------------- */
-
-#BibTeX .title {
-  font-family: "Inter", sans-serif !important;
-  font-weight: 650 !important;
-  font-size: 1.6rem !important;
-  letter-spacing: -0.018em;
-  color: var(--ink) !important;
-}
-
-#BibTeX pre {
-  background: #f6f6f7;
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-sm);
-  padding: 1.35rem 1.5rem;
-  font-size: 0.82rem;
-  line-height: 1.65;
-  overflow-x: auto;
-}
-
-#BibTeX code {
-  background: transparent;
-  color: var(--ink);
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-}
-
-/* --- Footer --------------------------------------------------------------- */
-
-.footer {
-  background: transparent;
-  color: var(--ink-faint);
-  font-size: 0.82rem;
-  padding: 2.5rem 1.5rem 3.5rem;
-}
-
-.footer .content { color: var(--ink-faint); }
-.footer a { color: var(--ink-soft); text-decoration: underline; }
-.footer a:hover { color: var(--ink); }
-.footer .icon-link { font-size: 25px; color: var(--ink); }
-
-/* --- Narrow screens ------------------------------------------------------- */
-
-@media screen and (max-width: 768px) {
-  .hero .container.is-max-desktop,
-  .section .container.is-max-desktop {
-    padding: 1.75rem 1.25rem;
-    border-radius: 12px;
-  }
-  .title.is-3 { font-size: 1.35rem !important; }
-}
-
-/* --- Wordmark ------------------------------------------------------------- */
-
-.publication-logo {
-  display: block;
-  width: 56px;
-  height: auto;
-  margin: 0 auto 1.5rem;
-}
-
-@media screen and (max-width: 768px) {
-  .publication-logo { width: 44px; margin-bottom: 1.1rem; }
-}
-
-/* --- Video embed ---------------------------------------------------------- */
-/* 16:9 box that keeps its ratio at any width, so the iframe scales with the
-   panel instead of needing a fixed height. */
+/* --- Video ---------------------------------------------------------------- */
 
 .publication-video {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-media);
   background: #000;
 }
 
@@ -274,13 +203,68 @@ body > section:first-of-type .container.is-max-desktop {
   border: 0;
 }
 
-/* A display equation can be wider than the column on a narrow screen. Give it
-   its own horizontal scroll track so the page itself never scrolls sideways.
-   MathJax 3 has no automatic line breaking for display math, so scrolling is
-   the only way to keep a long equation both complete and legible. */
+/* --- Equations ------------------------------------------------------------ */
+/* A display equation can outrun the column on a narrow screen. Give it its own
+   scroll track so the page itself never scrolls sideways. MathJax 3 cannot
+   line-break display math, so scrolling is the only non-destructive option. */
+
 .content mjx-container[display="true"] {
+  margin: 1.4rem 0 !important;
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
   padding-bottom: 2px;
+}
+
+/* --- BibTeX --------------------------------------------------------------- */
+
+#BibTeX .title {
+  font-family: var(--font-heading) !important;
+  font-weight: 600 !important;
+  font-size: 1.875rem !important;
+  letter-spacing: -0.01em;
+  color: var(--ink) !important;
+}
+
+#BibTeX pre {
+  background: var(--panel-tint);
+  border: 0;
+  border-radius: var(--radius-media);
+  padding: 1.4rem 1.6rem;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
+#BibTeX code {
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+}
+
+/* --- Footer --------------------------------------------------------------- */
+
+.footer {
+  background: transparent;
+  color: var(--ink-faint);
+  font-size: 0.8rem;
+  padding: 2rem 1.5rem 3rem;
+}
+
+.footer a { color: var(--ink-soft); text-decoration: underline; }
+.footer a:hover { color: var(--ink); }
+
+/* --- Narrow screens ------------------------------------------------------- */
+
+@media screen and (max-width: 768px) {
+  .hero .container.is-max-desktop,
+  .section .container.is-max-desktop {
+    padding: 1.75rem 1.25rem;
+    border-radius: 20px;
+  }
+  .publication-title { font-size: 1.75rem !important; }
+  .publication-authors { font-size: 0.9rem !important; }
+  .title.is-3, #BibTeX .title { font-size: 1.4rem !important; }
+  .publication-logo { width: 42px; }
+  .fig .subtitle { font-size: 0.8rem; }
 }
