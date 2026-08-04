@@ -1,0 +1,239 @@
+/* ==========================================================================
+   GaussianSelector project page theme.
+
+   Design language borrowed from the llab.org internal dashboard: a near-white
+   page, white panels held by hairline borders, one near-black accent, and a
+   neutral grotesque. Structure and class names still come from the Academic
+   Project Page Template, so this file only re-skins it.
+   ========================================================================== */
+
+:root {
+  --page-bg:     #fafafa;
+  --panel-bg:    #ffffff;
+  --hairline:    #e8e8ea;
+  --ink:         #16181d;
+  --ink-soft:    #5b6169;
+  --ink-faint:   #8b9099;
+  --accent:      #16181d;
+  --radius:      14px;
+  --radius-sm:   10px;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--page-bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Panels ---------------------------------------------------------------
+   Each section body becomes a card, which is what carries the dashboard look.
+   The tinted `is-light` band is neutralised, since separation now comes from
+   the panel edge rather than from a background fill.                        */
+
+.hero.is-light,
+.section.hero.is-light {
+  background: transparent;
+}
+
+.hero .container.is-max-desktop,
+.section .container.is-max-desktop {
+  background: var(--panel-bg);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: 3rem 3rem;
+}
+
+/* The title block reads as the page header, not as one panel among many. */
+body > section:first-of-type .container.is-max-desktop {
+  background: transparent;
+  border: none;
+  padding: 1rem 1.5rem 0;
+}
+
+.section, .hero {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.section {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.hero-body { padding: 1rem 0; }
+
+/* --- Title block ---------------------------------------------------------- */
+
+.publication-title {
+  font-family: "Inter", sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.022em;
+  color: var(--ink) !important;
+  line-height: 1.15 !important;
+}
+
+.publication-authors {
+  font-family: "Inter", sans-serif !important;
+  font-weight: 450;
+  color: var(--ink);
+}
+
+.publication-authors a { color: var(--ink) !important; }
+.publication-authors a:hover { text-decoration: underline; }
+
+.author-block { display: inline-block; }
+
+.eql-cntrb {
+  font-size: 0.82rem;
+  color: var(--ink-faint);
+}
+
+.publication-venue {
+  color: var(--ink-soft);
+  width: fit-content;
+  font-weight: 600;
+}
+
+.publication-awards {
+  color: #d93025;
+  width: fit-content;
+  font-weight: 700;
+}
+
+.dnerf { font-variant: small-caps; }
+
+/* --- Buttons: solid near-black pills, matching the dashboard's badges ------ */
+
+.button.is-dark {
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 550;
+  letter-spacing: -0.005em;
+  transition: opacity 0.15s ease;
+}
+
+.button.is-dark:hover { opacity: 0.85; }
+
+.link-block a { margin: 5px 4px; }
+
+/* --- Section headings ----------------------------------------------------- */
+
+.title.is-3 {
+  font-family: "Inter", sans-serif !important;
+  font-weight: 650 !important;
+  font-size: 1.6rem !important;
+  letter-spacing: -0.018em;
+  color: var(--ink) !important;
+  margin-bottom: 2.25rem !important;
+}
+
+.title.is-5 {
+  font-family: "Inter", sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.012em;
+  color: var(--ink) !important;
+}
+
+/* --- Body copy ------------------------------------------------------------ */
+
+.content {
+  color: var(--ink-soft);
+  line-height: 1.75;
+}
+
+.content strong { color: var(--ink); font-weight: 600; }
+
+/* Italics mark terminology, so they should read as the same voice as the text
+   around them -- inherit the colour rather than darkening it. */
+.content em,
+.subtitle em { color: inherit; font-style: italic; }
+
+/* --- Figures -------------------------------------------------------------- */
+
+.fig {
+  margin-top: 0;
+  margin-bottom: 2.5rem;
+}
+
+.fig:last-child { margin-bottom: 0; }
+
+.fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem;
+}
+
+.fig .subtitle {
+  margin-top: 1.5rem;
+  margin-bottom: 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.teaser .hero-body { padding-top: 1rem; padding-bottom: 1rem; }
+
+/* --- Equations ------------------------------------------------------------ */
+
+.content mjx-container[display="true"] {
+  margin: 1.75rem 0 !important;
+}
+
+/* --- BibTeX --------------------------------------------------------------- */
+
+#BibTeX .title {
+  font-family: "Inter", sans-serif !important;
+  font-weight: 650 !important;
+  font-size: 1.6rem !important;
+  letter-spacing: -0.018em;
+  color: var(--ink) !important;
+}
+
+#BibTeX pre {
+  background: #f6f6f7;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  padding: 1.35rem 1.5rem;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+#BibTeX code {
+  background: transparent;
+  color: var(--ink);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+/* --- Footer --------------------------------------------------------------- */
+
+.footer {
+  background: transparent;
+  color: var(--ink-faint);
+  font-size: 0.82rem;
+  padding: 2.5rem 1.5rem 3.5rem;
+}
+
+.footer .content { color: var(--ink-faint); }
+.footer a { color: var(--ink-soft); text-decoration: underline; }
+.footer a:hover { color: var(--ink); }
+.footer .icon-link { font-size: 25px; color: var(--ink); }
+
+/* --- Narrow screens ------------------------------------------------------- */
+
+@media screen and (max-width: 768px) {
+  .hero .container.is-max-desktop,
+  .section .container.is-max-desktop {
+    padding: 1.75rem 1.25rem;
+    border-radius: 12px;
+  }
+  .fig img { padding: 0.75rem; }
+  .title.is-3 { font-size: 1.35rem !important; }
+}

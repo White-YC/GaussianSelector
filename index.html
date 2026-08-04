@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="description" content="A training-free framework for interactive 3D object selection in Gaussian Splatting scenes from sparse views and sparse scribbles, solved by graph-cut optimization on native Gaussian primitives.">
+    <meta property="og:title" content="GaussianSelector: Lightweight Human-Guided Object Selection in 3D Gaussian Splatting with Graph Optimization"/>
+    <meta property="og:description" content="Training-free, SAM-optional interactive 3D object selection in Gaussian Splatting, from a single view and a single scribble."/>
+    <!-- TODO: replace YOUR_GITHUB_USERNAME once the repo is live -->
+    <meta property="og:url" content="https://YOUR_GITHUB_USERNAME.github.io/GaussianSelector/"/>
+    <meta property="og:image" content="static/images/teaser.webp"/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="500"/>
+
+    <meta name="twitter:title" content="GaussianSelector: Lightweight Human-Guided Object Selection in 3D Gaussian Splatting">
+    <meta name="twitter:description" content="Training-free, SAM-optional interactive 3D object selection in Gaussian Splatting, from a single view and a single scribble.">
+    <meta name="twitter:image" content="static/images/teaser.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="keywords" content="3D Gaussian Splatting, 3DGS, object selection, interactive segmentation, graph cut, superpoints, training-free, human-in-the-loop">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>GaussianSelector: Lightweight Human-Guided Object Selection in 3D Gaussian Splatting</title>
+    <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="static/css/bulma.min.css">
+    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+    <link rel="stylesheet" href="static/css/index.css">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script defer src="static/js/fontawesome.all.min.js"></script>
+    <script src="static/js/bulma-carousel.min.js"></script>
+    <script src="static/js/bulma-slider.min.js"></script>
+    <script src="static/js/index.js"></script>
+
+    <!-- MathJax for rendering the equations from the paper -->
+    <script>
+      window.MathJax = {
+        tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+        options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+      };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">GaussianSelector: Lightweight Human-Guided Object Selection in 3D Gaussian Splatting with Graph Optimization</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Baihan Yang<sup>1</sup><sup>*</sup>,</span>
+            <span class="author-block">Tiexin Li<sup>2</sup><sup>*</sup>,</span>
+            <span class="author-block">Yuheng Liu<sup>3</sup>,</span>
+            <span class="author-block">Xin Lin<sup>1</sup>,</span>
+            <span class="author-block">Xinke Li<sup>2</sup><sup>&dagger;</sup>,</span>
+            <span class="author-block">Xiaohui Xie<sup>3</sup>,</span>
+            <span class="author-block">Truong Nguyen<sup>1</sup></span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>UC San Diego,</span>
+            <span class="author-block"><sup>2</sup>City University of Hong Kong,</span>
+            <span class="author-block"><sup>3</sup>UC Irvine</span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="eql-cntrb"><small><sup>*</sup>Equal Contribution.&nbsp;&nbsp;<sup>&dagger;</sup>Corresponding Author.</small></span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="static/pdfs/paper.pdf" target="_blank"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+
+              <!-- TODO: fill in the arXiv id and un-comment
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/ARXIV_ID" target="_blank"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              -->
+
+              <!-- TODO: point at the repo once the code is released and un-comment
+              <span class="link-block">
+                <a href="https://github.com/YOUR_GITHUB_USERNAME/GaussianSelector" target="_blank"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code</span>
+                </a>
+              </span>
+              -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Teaser -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <div class="fig">
+        <img src="static/images/teaser.webp" alt="Overview of GaussianSelector."/>
+        <h2 class="subtitle has-text-centered">
+        Overview of <span class="dnerf">GaussianSelector</span>. We propose a plug-and-play interactive framework for object selection in 3DGS.
+        Given user scribbles on a single view or a few views, GaussianSelector extracts 3D objects efficiently using graph-based optimization in the 3DGS space.
+      </h2>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End teaser -->
+
+
+<!-- TODO: drop the phone demo clip at static/videos/demo.mp4 and un-comment this block
+<section class="hero is-small">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Running on a Phone</h2>
+      <video id="demo" autoplay controls muted loop playsinline preload="metadata" width="100%">
+        <source src="static/videos/demo.mp4" type="video/mp4">
+      </video>
+      <h2 class="subtitle has-text-centered">
+        Interactive selection running entirely on-device: no cloud and no inference server.
+      </h2>
+    </div>
+  </div>
+</section>
+-->
+
+
+<!-- Abstract -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Selecting a complete 3D object from a reconstructed scene with minimal user effort is essential for practical scene editing and embodied interaction.
+            Existing 3DGS-based methods either retrain the Gaussian representation to embed per-object labels, or build dense multi-view SAM observations, both
+            requiring heavy computation and dense viewpoint coverage that is rarely available in practice.
+          </p>
+          <p>
+            We present GaussianSelector, a training-free framework for interactive 3D object selection from sparse views and sparse scribble guidance. Operating
+            directly on native Gaussian primitives, we coarsen dense Gaussians into geometrically coherent superpoints and construct a continuity-weighted graph
+            using appearance and spatial cues. Sparse user scribbles are lifted into 3D via visibility-aware transmittance coverage, and selection is solved as a
+            global graph-cut energy minimization that propagates sparse evidence to a complete 3D object. This design naturally supports multi-round refinement,
+            where users iteratively correct the selection from additional viewpoints to progressively improve the result.
+          </p>
+          <p>
+            Experiments demonstrate that GaussianSelector achieves competitive selection quality against state-of-the-art multi-view SAM-based methods, while
+            requiring significantly fewer interaction views and substantially lower computational overhead.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End abstract -->
+
+
+<!-- Method -->
+<section class="section hero is-small">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Method</h2>
+    <div class="fig">
+      <img src="static/images/method.webp" alt="Method overview of GaussianSelector."/>
+      <h2 class="subtitle has-text-centered">
+        Method overview. GaussianSelector converts a reconstructed 3DGS scene into a superpoint graph, lifts foreground and background scribbles onto visible
+        Gaussians via alpha-transmittance coverage, and solves a binary graph cut whose labels are broadcast back to the Gaussian primitives.
+      </h2>
+    </div>
+
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="content has-text-justified">
+          <p>
+            <strong>Scene encoding, computed once.</strong> Raw spherical-harmonic coefficients are an unreliable appearance signature, since the same rendered
+            look can be written many ways. We describe each primitive by its <em>Canonical Axis Color</em> instead, group Gaussians into <em>superpoints</em>,
+            and connect those into a $k$-NN graph whose edges carry a <em>continuity weight</em> $w_{ij}$ combining spatial, appearance, and opacity distance.
+            A label boundary crossing a high-$w_{ij}$ edge is expensive, so cuts land where the scene is genuinely discontinuous. None of this depends on the
+            user, so it is cached once per scene.
+          </p>
+          <p>
+            <strong>Lifting scribbles into 3D.</strong> Projected centers are a poor test of membership: a Gaussian inside a scribble may contribute almost
+            nothing to those pixels, while one outside may bleed through its alpha-composited footprint. We instead measure the <em>visible coverage</em> of
+            each Gaussian by a scribble mask $M$, as the expected overlap under that Gaussian's own rendering distribution
+          </p>
+          $$
+          \rho_i
+          \;=\;
+          \frac{\sum_{\boldsymbol{p}}\alpha_{i\boldsymbol{p}}\,T_{i\boldsymbol{p}}\,M(\boldsymbol{p})}
+               {\sum_{\boldsymbol{p}}\alpha_{i\boldsymbol{p}}\,T_{i\boldsymbol{p}}+\epsilon},
+          $$
+          <p>
+            where $T_{i\boldsymbol{p}}$ is the accumulated transmittance before $G_i$. In words: if a pixel were sampled from wherever $G_i$ actually renders,
+            how likely is it to land inside the scribble? Confident Gaussians become seeds and vote up to their superpoint.
+          </p>
+          <p>
+            <strong>Selection as a graph cut.</strong> Fitting one GMM per seed set gives every superpoint a <em>radiance margin</em>, the log-likelihood ratio
+            between foreground and background. With the continuity prior, selection becomes a binary energy
+          </p>
+          $$
+          E(L)
+          \;=\;
+          \sum_{k\in\mathcal{V}_s} D_k(L_k)
+          \;+\;
+          \lambda \sum_{(i,j)\in\mathcal{E}_s} w_{ij}\,\mathbf{1}[L_i \neq L_j],
+          $$
+          <p>
+            whose unary term $D_k$ turns that margin into a per-superpoint cost, and whose pairwise term charges $w_{ij}$ for every edge the boundary crosses.
+            It is a submodular
+            Potts energy, so an s-t min-cut recovers the exact global minimum. Each new round re-runs only the lifting, the fit, and the cut &mdash; never the
+            scene encoding. Full derivations are in the paper.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End method -->
+
+
+<!-- Interaction workflow -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Human-in-the-Loop Refinement</h2>
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="fig">
+          <img src="static/images/two_rounds.webp" alt="User interaction demonstration for human-in-the-loop object selection workflow."/>
+          <h2 class="subtitle has-text-centered">
+            User interaction demonstration for human-in-the-loop object selection workflow. Each interaction round re-executes only visibility-aware scribble
+            lifting, seed-conditioned likelihood estimation, and graph-cut inference. Users inspect the current selection, add a complementary scribble from an
+            informative view, and see the result update within seconds.
+          </h2>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End interaction workflow -->
+
+
+<!-- Qualitative comparison -->
+<section class="section hero is-small">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Qualitative Comparison</h2>
+    <div class="fig">
+      <img src="static/images/comparison_nvos.webp" alt="Qualitative comparison on NVOS under various input view settings."/>
+      <h2 class="subtitle has-text-centered">
+        Qualitative comparison on NVOS under various input view settings (NVOS scribbles, 1/2 additional views or interaction rounds).
+      </h2>
+    </div>
+    <div class="fig">
+      <img src="static/images/comparison_3dovs.webp" alt="Qualitative comparison on the 3D-OVS benchmark."/>
+      <h2 class="subtitle has-text-centered">
+        Qualitative comparison on 3D-OVS. Our method uses 5 interaction rounds; all baselines use all views.
+      </h2>
+    </div>
+  </div>
+</section>
+
+
+<!-- Quantitative results -->
+<section class="section hero is-small">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Quantitative Results</h2>
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="fig">
+          <img src="static/images/table_main.webp" alt="Quantitative comparison on the NVOS benchmark."/>
+          <h2 class="subtitle has-text-centered">
+          Quantitative comparison on the NVOS benchmark. The best results are highlighted in bold, and the second-best results are underlined.
+          Runtime is reported in minutes.
+        </h2>
+        </div>
+      </div>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="fig">
+          <img src="static/images/table_runtime.webp" alt="Average runtime comparison on all NVOS object selection tasks."/>
+          <h2 class="subtitle has-text-centered">
+          Average runtime comparison on all NVOS object selection tasks (in seconds). Preparation denotes scene-level preprocessing or optimization;
+          inference refers to the query stage; training denotes feature field learning when required.
+        </h2>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- User study -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">User Study</h2>
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="fig">
+          <img src="static/images/table_user_study.webp" alt="User study results comparing GaussianSelector against GaussianCut and FlashSplat."/>
+          <h2 class="subtitle has-text-centered">
+            User study results (mean &plusmn; SD, best in bold). Across 12 participants on two object selection tasks, our scribble-based interaction gives the
+            most precise user control, while all three methods are rated comparably on blind visual satisfaction. The decisive difference is response time:
+            fast feedback lets users iteratively refine their input, yielding markedly better waiting acceptability and overall usability.
+          </h2>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- BibTeX -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@article{yang2027gaussianselector,
+  title   = {GaussianSelector: Lightweight Human-Guided Object Selection in 3D Gaussian Splatting with Graph Optimization},
+  author  = {Yang, Baihan and Li, Tiexin and Liu, Yuheng and Lin, Xin and Li, Xinke and Xie, Xiaohui and Nguyen, Truong},
+  journal = {arXiv preprint},
+  year    = {2027}
+}</code></pre>
+  </div>
+</section>
+<!-- End BibTeX -->
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+            <br> This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
