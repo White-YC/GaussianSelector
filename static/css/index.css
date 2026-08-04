@@ -39,6 +39,11 @@ body {
 
 .hero .container.is-max-desktop,
 .section .container.is-max-desktop {
+  /* Bulma's .hero is a flex container and .container carries margin: 0 auto.
+     An auto cross-axis margin suppresses stretching, so a panel whose content
+     has no intrinsic width (the video, whose iframe is absolutely positioned)
+     collapses. Pin the width so every panel measures the same. */
+  width: 100%;
   background: var(--panel-bg);
   border: 1px solid var(--hairline);
   border-radius: var(--radius);
@@ -249,4 +254,26 @@ body > section:first-of-type .container.is-max-desktop {
 
 @media screen and (max-width: 768px) {
   .publication-logo { width: 44px; margin-bottom: 1.1rem; }
+}
+
+/* --- Video embed ---------------------------------------------------------- */
+/* 16:9 box that keeps its ratio at any width, so the iframe scales with the
+   panel instead of needing a fixed height. */
+
+.publication-video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  background: #000;
+}
+
+.publication-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
