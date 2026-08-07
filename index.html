@@ -86,6 +86,14 @@
                   <span>Video</span>
                 </a>
               </span>
+
+              <span class="link-block">
+                <a href="https://lllab.org/blog/GaussianSelector-Implementation-Notes-What-Didn-t-Fit-in-the-Paper" target="_blank"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-blog"></i></span>
+                  <span>Blog</span>
+                </a>
+              </span>
             </div>
           </div>
         </div>
@@ -295,6 +303,29 @@
 </div>
   </div>
 </section>
+
+
+<!-- Implementation notes -->
+<section class="section hero">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Implementation Notes</h2>
+    <div class="callout">
+      <p class="callout__lede">
+        A companion post by <strong>Tiexin Li</strong> covers the engineering layer the paper had no room for:
+        the whole pipeline compiled to a single <strong>1.9&nbsp;MB WASM module</strong> &mdash; roughly 1/1,260 the size of one
+        SAM ViT-H checkpoint &mdash; scene encoding held as session state so each scribble round costs
+        <strong>0.13&ndash;0.32&nbsp;s</strong>, and the concrete implementations of the CAC descriptor, superpoint
+        construction, and visibility-aware scribble lifting.
+      </p>
+      <a href="https://lllab.org/blog/GaussianSelector-Implementation-Notes-What-Didn-t-Fit-in-the-Paper" target="_blank" rel="noopener"
+         class="button is-normal is-rounded is-dark callout__btn">
+        <span class="icon"><i class="fas fa-blog"></i></span>
+        <span>Read the implementation notes</span>
+      </a>
+    </div>
+  </div>
+</section>
+<!-- End implementation notes -->
 
 
 <!-- BibTeX -->

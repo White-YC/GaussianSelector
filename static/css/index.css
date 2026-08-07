@@ -340,3 +340,30 @@ body > section:first-of-type .container.is-max-desktop {
 }
 
 .footer a:hover { color: var(--ink); }
+
+/* --- Callout -------------------------------------------------------------- */
+/* A tinted card inside a white panel, used to point at the companion blog. */
+
+.callout {
+  background: var(--panel-tint);
+  border-radius: var(--radius-media);
+  padding: 2rem 2.25rem;
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.callout__lede {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink-mid);
+  margin: 0 auto 1.5rem;
+  max-width: 58ch;
+}
+
+.callout__lede strong { color: var(--ink); font-weight: 600; }
+
+@media screen and (max-width: 768px) {
+  .callout { padding: 1.5rem 1.25rem; }
+  .callout__lede { font-size: 0.9rem; }
+}
