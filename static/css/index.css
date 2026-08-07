@@ -347,23 +347,31 @@ body > section:first-of-type .container.is-max-desktop {
 .callout {
   background: var(--panel-tint);
   border-radius: var(--radius-media);
-  padding: 2rem 2.25rem;
+  padding: 2.5rem 2.25rem 3rem;
   max-width: 720px;
   margin: 0 auto;
   text-align: center;
+  /* Centring the pair inside a taller box drops the button to the lower middle
+     rather than pinning it to the bottom edge. */
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem;
 }
 
 .callout__lede {
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.6;
   color: var(--ink-mid);
-  margin: 0 auto 1.5rem;
-  max-width: 58ch;
+  margin: 0 auto;
+  max-width: 52ch;
 }
 
 .callout__lede strong { color: var(--ink); font-weight: 600; }
 
 @media screen and (max-width: 768px) {
-  .callout { padding: 1.5rem 1.25rem; }
-  .callout__lede { font-size: 0.9rem; }
+  .callout { padding: 2rem 1.25rem 2.25rem; min-height: 200px; gap: 1.5rem; }
+  .callout__lede { font-size: 0.94rem; }
 }
