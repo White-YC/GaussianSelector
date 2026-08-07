@@ -348,8 +348,8 @@ body > section:first-of-type .container.is-max-desktop {
   background: var(--panel-tint);
   border-radius: var(--radius-media);
   padding: 2.5rem 2.25rem 3rem;
-  max-width: 720px;
-  margin: 0 auto;
+  /* No width of its own: 720px matched none of the three widths already on the
+     page, so the card's edges lined up with nothing above or below it. */
   text-align: center;
   /* Centring the pair inside a taller box drops the button to the lower middle
      rather than pinning it to the bottom edge. */
