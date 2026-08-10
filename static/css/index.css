@@ -375,3 +375,26 @@ body > section:first-of-type .container.is-max-desktop {
   .callout { padding: 2rem 1.25rem 2.25rem; min-height: 200px; gap: 1.5rem; }
   .callout__lede { font-size: 0.94rem; }
 }
+
+/* --- Visitor counter ------------------------------------------------------ */
+
+/* .footer p + p sets a 0.35rem rhythm for the credit lines; matching its
+   specificity here keeps the badge from being pulled into that rhythm. */
+.footer p.footer__visitors {
+  margin-top: 1.1rem;
+}
+
+.footer__visitors a {
+  display: inline-block;
+  text-decoration: none;
+  opacity: 0.75;
+  transition: opacity 0.15s ease;
+}
+
+.footer__visitors a:hover { opacity: 1; }
+
+.footer__visitors img {
+  display: block;
+  height: 20px;
+  width: auto;
+}
